@@ -146,7 +146,7 @@ section, article { scroll-margin-top: 1.5rem; }
 
 /* year ledgers */
 .ledger { list-style: none; padding: 0; }
-.ledger > li { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: 24px; }
+.ledger > li { display: grid; grid-template-columns: 9ch minmax(0, 1fr); gap: 24px; }
 .ledger > li + li { margin-top: 24px; }
 .year { color: var(--muted); font-family: inherit; font-weight: 400; font-size: .9375rem; font-variant-numeric: tabular-nums; line-height: 1.7; margin: 0; }
 .entries { list-style: none; padding: 0; max-width: 68ch; }
@@ -157,7 +157,7 @@ section, article { scroll-margin-top: 1.5rem; }
 .entries .meta a:hover, .entries .meta a:focus-visible { color: var(--link-hover); text-decoration-color: currentColor; }
 .entries .links { font-size: .9375rem; margin-top: 2px; }
 .compact > li + li { margin-top: 12px; }
-.after { margin-top: 24px; padding-left: calc(4ch + 24px); }
+.after { margin-top: 24px; padding-left: calc(9ch + 24px); }
 .ledger > li > :not(.year) { max-width: 68ch; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size: .875rem; color: var(--muted); }
