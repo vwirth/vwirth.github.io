@@ -157,6 +157,7 @@ section, article { scroll-margin-top: 1.5rem; }
 .entries .meta { margin-top: 4px; }
 .entries .links { font-size: .9375rem; margin-top: 2px; }
 .compact > li + li { margin-top: 12px; }
+.after { margin-top: 24px; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size: .875rem; color: var(--muted); }
 
