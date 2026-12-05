@@ -108,7 +108,7 @@
         </ul>
       </section>
 
-      <section aria-labelledby="work-h">
+      <section aria-labelledby="work-h" class="band">
         <div class="rail">
           <h2 id="work-h">Selected work</h2>
         </div>
@@ -240,33 +240,48 @@
       <section aria-labelledby="path-h">
         <div class="rail">
           <h2 id="path-h">Path</h2>
+          <p class="meta">Dots mark the fields each step drew on.</p>
         </div>
-        <ul class="ledger">
-          <li>
-            <p class="year">2026–</p>
-            <p>Senior Research Engineer, fiveD. The reality gap in radar simulation.</p>
-          </li>
-          <li>
-            <p class="year">2021–2026</p>
-            <p>Doctoral researcher, Chair of Visual Computing, FAU Erlangen-Nürnberg, in the research center EmpkinS.</p>
-          </li>
-          <li>
-            <p class="year">2019–2020</p>
-            <p>Exchange semester, USI Lugano: machine learning and deep learning, student projects at IDSIA.</p>
-          </li>
-          <li>
-            <p class="year">2018</p>
-            <p>Working student in data analytics, Siemens: predicting the reliability of electronic components from heterogeneous data.</p>
-          </li>
-          <li>
-            <p class="year">2017–2021</p>
-            <p>M.Sc. Computer Science, FAU and TU Munich. Thesis: learning-based reconstruction of virtual rooms from camera images.</p>
-          </li>
-          <li>
-            <p class="year">2014–2017</p>
-            <p>B.Sc. Computer Science, FAU. Thesis: interactive ray tracing with CPU acceleration structures.</p>
-          </li>
-        </ul>
+        <div class="route-wrap">
+          <ul class="route-key" aria-hidden="true">
+            <li style="--c: var(--d1)">Graphics</li>
+            <li style="--c: var(--d2)">Vision</li>
+            <li style="--c: var(--d3)">AI and ML</li>
+            <li style="--c: var(--d4)">Radar and EE</li>
+          </ul>
+          <ol class="route">
+            <li>
+              <p class="year">2026–</p>
+              <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d4"></i></span>
+              <p>Senior Research Engineer, fiveD. The reality gap in radar simulation.<span class="vh"> Fields: graphics, radar.</span></p>
+            </li>
+            <li>
+              <p class="year">2021–2026</p>
+              <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></span>
+              <p>Doctoral researcher, Chair of Visual Computing, FAU Erlangen-Nürnberg, in the research center EmpkinS.<span class="vh"> Fields: graphics, vision, machine learning, radar.</span></p>
+            </li>
+            <li>
+              <p class="year">2019–2020</p>
+              <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
+              <p>Exchange semester, USI Lugano: machine learning and deep learning, student projects at IDSIA.<span class="vh"> Fields: machine learning.</span></p>
+            </li>
+            <li>
+              <p class="year">2018</p>
+              <span class="stops" style="--a: 3; --b: 4" aria-hidden="true"><i class="d3"></i><i class="d4"></i></span>
+              <p>Working student in data analytics, Siemens: predicting the reliability of electronic components from heterogeneous data.<span class="vh"> Fields: machine learning, electrical engineering.</span></p>
+            </li>
+            <li>
+              <p class="year">2017–2021</p>
+              <span class="stops" style="--a: 2; --b: 3" aria-hidden="true"><i class="d2"></i><i class="d3"></i></span>
+              <p>M.Sc. Computer Science, FAU and TU Munich. Thesis: learning-based reconstruction of virtual rooms from camera images.<span class="vh"> Fields: vision, machine learning.</span></p>
+            </li>
+            <li>
+              <p class="year">2014–2017</p>
+              <span class="stops" style="--a: 1; --b: 1" aria-hidden="true"><i class="d1"></i></span>
+              <p>B.Sc. Computer Science, FAU. Thesis: interactive ray tracing with CPU acceleration structures.<span class="vh"> Fields: graphics.</span></p>
+            </li>
+          </ol>
+        </div>
       </section>
 
       <section aria-labelledby="pubs-h">

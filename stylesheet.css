@@ -241,3 +241,34 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   .gap { padding: 10px; margin-inline: -6px; }
   .gap-controls { flex-direction: column; align-items: flex-start; }
 }
+
+/* rhythm: one full-bleed band for the main evidence */
+.band { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); border-top-color: transparent; }
+.band + section { border-top-color: transparent; }
+.band .pipeline { background: var(--bg); }
+.band .fig { border-color: transparent; }
+
+/* path: fields as lanes */
+.route-wrap { --lw: 3.5rem; }
+.route-key { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding: 0; margin: 0 0 16px; font-size: .875rem; color: var(--muted); }
+.route-key li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--ink); vertical-align: -1px; }
+.route { list-style: none; padding: 0; margin: 0; }
+.route > li { display: grid; grid-template-columns: 9ch calc(4 * var(--lw)) minmax(0, 1fr); column-gap: 20px; }
+.route > li > p:last-child { padding-block: 0 22px; max-width: 60ch; }
+.route .year { white-space: nowrap; }
+.stops {
+  position: relative;
+  background: repeating-linear-gradient(to right, transparent 0 calc(var(--lw) / 2 - .5px), var(--rule) calc(var(--lw) / 2 - .5px) calc(var(--lw) / 2 + .5px), transparent calc(var(--lw) / 2 + .5px) var(--lw));
+}
+.stops::before { content: ""; position: absolute; top: .8em; height: 2px; margin-top: -1px; left: calc((var(--a) - .5) * var(--lw)); width: calc((var(--b) - var(--a)) * var(--lw)); background: var(--ink); }
+.stops i { position: absolute; top: .8em; width: 14px; height: 14px; margin: -7px 0 0 -7px; left: calc((var(--l) - .5) * var(--lw)); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--ink); }
+.d1 { --l: 1; --c: var(--d1); } .d2 { --l: 2; --c: var(--d2); } .d3 { --l: 3; --c: var(--d3); } .d4 { --l: 4; --c: var(--d4); }
+
+@media (max-width: 40rem) {
+  .route-wrap { --lw: 1.375rem; }
+  .route > li { grid-template-columns: calc(4 * var(--lw)) minmax(0, 1fr); column-gap: 14px; }
+  .route .year { grid-column: 2; grid-row: 1; margin-bottom: 2px; }
+  .route > li > p:last-child { grid-column: 2; }
+  .stops { grid-column: 1; grid-row: 1 / span 2; }
+  .stops i { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+}
