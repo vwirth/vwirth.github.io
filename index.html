@@ -23,16 +23,59 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="page">
 
-    <header class="hero">
-      <div class="photo">
-        <img src="images/portrait-400.jpg" alt="Portrait of Vanessa Wirth" width="208" height="208"
-          fetchpriority="high">
-      </div>
-      <div class="hero-text">
-        <h1>Vanessa Wirth</h1>
-        <p class="positioning">Narrowing the reality gap between simulated and real radar.</p>
-        <p class="role">Senior Research Engineer at <a href="https://fived.ai/">fiveD</a>, working on the reality gap in radar
+    <header class="hero2">
+      <div class="hero2-text">
+        <div class="ident">
+          <img src="images/portrait-400.jpg" alt="Portrait of Vanessa Wirth" width="72" height="72" fetchpriority="high">
+          <h1>Vanessa Wirth</h1>
+        </div>
+        <p class="thesis">Narrowing the reality gap between simulated and real radar.</p>
+        <p class="role2">Senior Research Engineer at <a href="https://fived.ai/">fiveD</a>, working on the reality gap in radar
           simulation, which is much larger for radar than for optical sensors.</p>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a></li>
+          <li><a href="https://github.com/vwirth/">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></li>
+        </ul>
+      </div>
+
+      <figure class="gap">
+        <div class="gap-view" style="--seam: 50%">
+          <div class="gap-img gap-sim" role="img" aria-label="Simulated radar image"></div>
+          <div class="gap-img gap-real" role="img" aria-label="Measured radar image"></div>
+          <span class="gap-seam" aria-hidden="true"></span>
+          <span class="gap-tag gap-tag-l" aria-hidden="true">Simulated</span>
+          <span class="gap-tag gap-tag-r" aria-hidden="true">Measured</span>
+          <input class="gap-range" type="range" min="0" max="100" value="50"
+            aria-label="Seam position between simulated and measured radar image">
+        </div>
+        <div class="gap-controls">
+          <fieldset class="gap-seg">
+            <legend class="vh">Simulation</legend>
+            <label><input type="radio" name="gap-state" value="init" checked><span>Initial guess</span></label>
+            <label><input type="radio" name="gap-state" value="fit"><span>After fitting</span></label>
+          </fieldset>
+          <fieldset class="gap-objs">
+            <legend class="vh">Object</legend>
+            <label><input type="radio" name="gap-obj" value="1"><span class="gap-thumb" style="--y: 10.833%"></span><span class="vh">Plate with holes</span></label>
+            <label><input type="radio" name="gap-obj" value="2"><span class="gap-thumb" style="--y: 38.333%"></span><span class="vh">Flat square</span></label>
+            <label><input type="radio" name="gap-obj" value="3" checked><span class="gap-thumb" style="--y: 65.833%"></span><span class="vh">Round object</span></label>
+            <label><input type="radio" name="gap-obj" value="4"><span class="gap-thumb" style="--y: 93.75%"></span><span class="vh">Hand</span></label>
+          </fieldset>
+        </div>
+        <figcaption class="meta">Drag the seam, then switch to “After fitting”. Left: radar simulated from the
+          object’s scanned shape. Right: the real measurement. Inverse rendering fits material parameters over 250
+          iterations bringing the two much closer. Figure from <a href="#inverse">Hofmann, Wirth et al., IEEE Journal of
+          Microwaves 2025</a>.</figcaption>
+      </figure>
+    </header>
+
+    <main id="main">
+    <section aria-labelledby="about-h" class="about">
+      <div class="rail">
+        <h2 id="about-h">About</h2>
+      </div>
+      <div class="about-body">
         <p class="bio">My doctoral research, advised by
           <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Prof. Marc Stamminger</a>,
           <a href="https://weyri.ch/">Prof. Tim Weyrich</a> and
@@ -49,15 +92,9 @@
           <a href="http://www.niessnerlab.org/members/matthias_niessner/profile.html">Prof. Matthias Nießner</a>
           (<a href="https://www.tum.de/en/">TU Munich</a>) and Prof. Stamminger. Away from screens, I run, sketch, sew
           and do graphic design.</p>
-        <ul class="links">
-          <li><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a></li>
-          <li><a href="https://github.com/vwirth/">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></li>
-        </ul>
       </div>
-    </header>
+    </section>
 
-    <main id="main">
       <section aria-labelledby="now-h">
         <div class="rail">
           <h2 id="now-h">Now</h2>
@@ -527,6 +564,12 @@
   </div>
 
   <script>
+    // Reality-gap seam: the range input drives the clip position; state and object switch in CSS via :has().
+    for (const view of document.querySelectorAll('.gap-view')) {
+      const range = view.querySelector('.gap-range');
+      range.addEventListener('input', () => view.style.setProperty('--seam', range.value + '%'));
+    }
+
     // Clips load only on request: button everywhere, hover on mouse devices unless motion is reduced.
     const hover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     for (const button of document.querySelectorAll('.clip-toggle')) {
