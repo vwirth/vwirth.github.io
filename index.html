@@ -452,7 +452,21 @@
     </footer>
   </div>
 
-  <!--SCRIPT-->
+  <script>
+    // Clips load only on request: button everywhere, hover on mouse devices unless motion is reduced.
+    const hover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    for (const button of document.querySelectorAll('.clip-toggle')) {
+      const video = button.previousElementSibling;
+      const label = on => { button.textContent = on ? 'Pause clip' : 'Play clip'; button.setAttribute('aria-pressed', on); };
+      const play = () => video.play().catch(() => label(false));
+      const stop = () => { video.pause(); video.load(); label(false); }; // load() brings the poster back
+      button.hidden = false;
+      video.addEventListener('play', () => label(true));
+      button.addEventListener('click', () => video.paused ? play() : stop());
+      video.parentElement.addEventListener('mouseenter', () => hover.matches && play());
+      video.parentElement.addEventListener('mouseleave', () => hover.matches && stop());
+    }
+  </script>
 </body>
 
 </html>
