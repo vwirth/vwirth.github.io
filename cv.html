@@ -11,11 +11,12 @@
   <meta property="og:title" content="CV: Vanessa Wirth">
   <meta property="og:description" content="CV of Vanessa Wirth: Senior Research Engineer at fiveD, doctoral researcher in computer science, with talks, awards, teaching and service.">
   <meta property="og:image" content="https://vwirth.github.io/images/portrait-400.jpg">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101519" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#E9E4DA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1B19" media="(prefers-color-scheme: dark)">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b73'/></svg>">
-  <link rel="preload" href="fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
 </head>
 
@@ -28,84 +29,106 @@
       <h1 id="page-h">CV</h1>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section aria-labelledby="path-h">
-        <div class="rail">
-          <h2 id="path-h">Path</h2>
-          <p class="meta">Dots mark the fields each step drew on.</p>
-        </div>
-        <div class="route-wrap">
-          <ul class="route-key" aria-hidden="true">
-            <li style="--c: var(--d1)">Graphics</li>
-            <li style="--c: var(--d2)">Vision</li>
-            <li style="--c: var(--d3)">AI and ML</li>
-            <li style="--c: var(--d4)">Radar and EE</li>
-          </ul>
-          <ol class="route">
-            <li>
-              <p class="year">2026–</p>
-              <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d4"></i></span>
-              <p>Senior Research Engineer, fiveD. Bringing graphics methods, AI and optimization to radar simulation.<span class="vh"> Fields: graphics, radar.</span></p>
-            </li>
-            <li>
-              <p class="year">2021–2026</p>
-              <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></span>
-              <p>Doctoral researcher, Chair of Visual Computing, FAU Erlangen-Nürnberg, in the research center EmpkinS.<span class="vh"> Fields: graphics, vision, machine learning, radar.</span></p>
-            </li>
-            <li>
-              <p class="year">2019–2020</p>
-              <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
-              <p>Exchange semester, USI Lugano: machine learning and deep learning, student projects at IDSIA.<span class="vh"> Fields: machine learning.</span></p>
-            </li>
-            <li>
-              <p class="year">2018</p>
-              <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
-              <p>Working student in data analytics, Siemens: predicting the reliability of electronic components from heterogeneous data.<span class="vh"> Fields: machine learning.</span></p>
-            </li>
-            <li>
-              <p class="year">2017–2021</p>
-              <span class="stops" style="--a: 2; --b: 3" aria-hidden="true"><i class="d2"></i><i class="d3"></i></span>
-              <p>M.Sc. Computer Science, FAU, TU Munich and USI Lugano. Thesis: learning-based reconstruction of virtual rooms from camera images.<span class="vh"> Fields: vision, machine learning.</span></p>
-            </li>
-            <li>
-              <p class="year">2014–2017</p>
-              <span class="stops" style="--a: 1; --b: 1" aria-hidden="true"><i class="d1"></i></span>
-              <p>B.Sc. Computer Science, FAU. Thesis: interactive ray tracing with CPU acceleration structures.<span class="vh"> Fields: graphics.</span></p>
-            </li>
-          </ol>
-        </div>
+        <h2 id="path-h">Path</h2>
+        <p class="where">Dots mark the fields each step drew on.</p>
+        <ul class="route-key" aria-hidden="true">
+          <li style="--c: var(--graphics)">Graphics</li>
+          <li style="--c: var(--vision)">Vision</li>
+          <li style="--c: var(--ai)">AI and ML</li>
+          <li style="--c: var(--radar)">Radar and EE</li>
+        </ul>
+        <ol class="route">
+          <li>
+            <p class="year">2026–</p>
+            <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d4"></i></span>
+            <div class="entry">
+              <p class="title">Senior Research Engineer</p>
+              <p class="where">fiveD</p>
+              <p class="desc">Bringing graphics methods, AI and optimization to radar simulation.</p>
+              <p class="vh">Fields: graphics, radar.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2021–2026</p>
+            <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></span>
+            <div class="entry">
+              <p class="title">Doctoral researcher</p>
+              <p class="where">Chair of Visual Computing, FAU Erlangen-Nürnberg, in the research center EmpkinS</p>
+              <p class="desc">Multimodal reconstruction of fast human motion with optical and radar sensors.</p>
+              <p class="vh">Fields: graphics, vision, machine learning, radar.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2019–2020</p>
+            <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
+            <div class="entry">
+              <p class="title">Exchange semester</p>
+              <p class="where">USI Lugano</p>
+              <p class="desc">Machine learning and deep learning, with student projects at IDSIA.</p>
+              <p class="vh">Fields: machine learning.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2018</p>
+            <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
+            <div class="entry">
+              <p class="title">Working student in data analytics</p>
+              <p class="where">Siemens</p>
+              <p class="desc">Predicting the reliability of electronic components from heterogeneous data.</p>
+              <p class="vh">Fields: machine learning.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2017–2021</p>
+            <span class="stops" style="--a: 2; --b: 3" aria-hidden="true"><i class="d2"></i><i class="d3"></i></span>
+            <div class="entry">
+              <p class="title">M.Sc. Computer Science</p>
+              <p class="where">FAU, TU Munich and USI Lugano</p>
+              <p class="desc">Thesis: learning-based reconstruction of virtual rooms from camera images.</p>
+              <p class="vh">Fields: vision, machine learning.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2014–2017</p>
+            <span class="stops" style="--a: 1; --b: 1" aria-hidden="true"><i class="d1"></i></span>
+            <div class="entry">
+              <p class="title">B.Sc. Computer Science</p>
+              <p class="where">FAU</p>
+              <p class="desc">Thesis: interactive ray tracing with CPU acceleration structures.</p>
+              <p class="vh">Fields: graphics.</p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section aria-labelledby="about-h">
-        <div class="rail">
-          <h2 id="about-h">About</h2>
-        </div>
-        <div class="about-body">
-          <p class="bio">Ray tracing has followed me from my bachelor’s thesis to radar simulation today. In between, I
-            wrote my master’s thesis on learning-based reconstruction of virtual rooms with
-            <a href="http://www.niessnerlab.org/members/matthias_niessner/profile.html">Prof. Matthias Nießner</a>
-            (<a href="https://www.tum.de/en/">TU Munich</a>) and Prof. Marc Stamminger, and spent an exchange semester at
-            <a href="https://www.usi.ch/en">USI</a> in Lugano with student projects at the
-            <a href="https://www.idsia.ch/">IDSIA</a> lab
-            (<a href="https://people.idsia.ch//~juergen/deutsch.html">Prof. Jürgen Schmidhuber</a>).</p>
-          <p class="bio">My doctoral research, advised by
-            <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Prof. Marc Stamminger</a>,
-            <a href="https://weyri.ch/">Prof. Tim Weyrich</a> and
-            <a href="https://eggerbernhard.ch/">Prof. Bernhard Egger</a> at
-            <a href="https://www.fau.eu">FAU Erlangen-Nürnberg</a>, targets multimodal reconstruction of fast human motion
-            with optical and radar sensors. Sensing and 3D reconstruction are part of building virtual worlds: they supply
-            the shapes, motion and measurements that a simulation has to match. In the collaborative research center
-            <a href="https://www.empkins.de/">EmpkinS</a>, I worked with electrical engineers, biomechanists and
-            physicians, and published in graphics, vision, robotics and radar engineering venues.</p>
-          <p class="bio">Away from screens, I run, sketch, sew and do graphic design.</p>
-        </div>
+        <h2 id="about-h">About</h2>
+        <div class="prose">
+        <p>Ray tracing has followed me from my bachelor’s thesis to radar simulation today. In between, I
+          wrote my master’s thesis on learning-based reconstruction of virtual rooms with
+          <a href="http://www.niessnerlab.org/members/matthias_niessner/profile.html">Prof. Matthias Nießner</a>
+          (<a href="https://www.tum.de/en/">TU Munich</a>) and Prof. Marc Stamminger, and spent an exchange semester at
+          <a href="https://www.usi.ch/en">USI</a> in Lugano with student projects at the
+          <a href="https://www.idsia.ch/">IDSIA</a> lab
+          (<a href="https://people.idsia.ch//~juergen/deutsch.html">Prof. Jürgen Schmidhuber</a>).</p>
+        <p>My doctoral research, advised by
+          <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Prof. Marc Stamminger</a>,
+          <a href="https://weyri.ch/">Prof. Tim Weyrich</a> and
+          <a href="https://eggerbernhard.ch/">Prof. Bernhard Egger</a> at
+          <a href="https://www.fau.eu">FAU Erlangen-Nürnberg</a>, targets multimodal reconstruction of fast human motion
+          with optical and radar sensors. Sensing and 3D reconstruction are part of building virtual worlds: they supply
+          the shapes, motion and measurements that a simulation has to match. In the collaborative research center
+          <a href="https://www.empkins.de/">EmpkinS</a>, I worked with electrical engineers, biomechanists and
+          physicians, and published in graphics, vision, robotics and radar engineering venues.</p>
+        <p>Away from screens, I run, sketch, sew and do graphic design.</p>
+      </div>
       </section>
 
       <section aria-labelledby="now-h">
-        <div class="rail">
-          <h2 id="now-h">Now</h2>
-        </div>
-        <ul class="now">
+        <h2 id="now-h">Now</h2>
+        <ul class="prose">
           <li>Working on realistic simulation at <a href="https://fived.ai/">fiveD</a>, currently of radar, with graphics
             methods, AI and optimization.</li>
           <li>Following world models and physical AI, and what they need from sensor simulation beyond cameras.</li>
@@ -114,115 +137,139 @@
       </section>
 
       <section aria-labelledby="talks-h">
-        <div class="rail">
-          <h2 id="talks-h">Talks and outreach</h2>
-        </div>
-        <div>
-          <ul class="ledger">
-            <li>
-              <p class="year">2024</p>
-              <p>IROS, Abu Dhabi: oral presentation on near-field radar calibration.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>ICCV workshops, Paris: oral presentation on ShaRPy.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>IEEE-EMBS BHI, Pittsburgh: markerless hand motion estimation for medical applications.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>Long Night of Sciences, Nuremberg: public talk on markerless motion capture with multimodal sensors.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>Science Day of the Nuremberg Metropolitan Region, Erlangen: markerless motion capture.</p>
-            </li>
-            <li>
-              <p class="year">2021</p>
-              <p>Video: <a href="https://www.youtube.com/watch?v=R4oV_7pgAho">Human Body Shell Camera, a novel sensor fusion
-                approach</a>.</p>
-            </li>
-          </ul>
-          <p class="after"><a href="https://www.youtube.com/@vwirthyt/videos">Recorded talks on my YouTube channel</a></p>
-        </div>
-      </section>
-
-      <section aria-labelledby="awards-h">
-        <div class="rail">
-          <h2 id="awards-h">Awards</h2>
-        </div>
-        <ul class="ledger compact">
+        <h2 id="talks-h">Talks and outreach</h2>
+        <ul class="ledger">
           <li>
             <p class="year">2024</p>
-            <p><a
-                href="https://digitalrheumatology.org/winner-2024-digital-rheumatology-research-award/">Digital
-                Rheumatology Award</a> for ShaRPy, as the most innovative publication in digital rheumatology of the preceding two years.</p>
+            <div class="entry">
+              <p class="title">Near-field radar calibration</p>
+              <p class="where">IROS, Abu Dhabi</p>
+              <p class="desc">Oral presentation.</p>
+            </div>
           </li>
           <li>
             <p class="year">2023</p>
-            <p><a
-                href="https://www.empkins.de/2023/10/25/empkins-research-awarded-at-ieee-bhi-conference/">Best Poster
-                Award</a> for the ShaRPy abstract pitch, IEEE BHI.</p>
+            <div class="entry">
+              <p class="title">ShaRPy: hand shape and pose from RGB-D</p>
+              <p class="where">ICCV workshops, Paris</p>
+              <p class="desc">Oral presentation.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2023</p>
+            <div class="entry">
+              <p class="title">Markerless hand motion estimation for medical applications</p>
+              <p class="where">IEEE-EMBS BHI, Pittsburgh</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2023</p>
+            <div class="entry">
+              <p class="title">Markerless motion capture with multimodal sensors</p>
+              <p class="where">Long Night of Sciences, Nuremberg</p>
+              <p class="desc">Public talk.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2023</p>
+            <div class="entry">
+              <p class="title">Markerless motion capture</p>
+              <p class="where">Science Day of the Nuremberg Metropolitan Region, Erlangen</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2021</p>
+            <div class="entry">
+              <p class="title"><a href="https://www.youtube.com/watch?v=R4oV_7pgAho">Human Body Shell Camera, a novel sensor fusion approach</a></p>
+              <p class="where">Video on YouTube</p>
+            </div>
+          </li>
+        </ul>
+        <p class="after"><a href="https://www.youtube.com/@vwirthyt/videos">Recorded talks on my YouTube channel</a></p>
+      </section>
+
+      <section aria-labelledby="awards-h">
+        <h2 id="awards-h">Awards</h2>
+        <ul class="ledger">
+          <li>
+            <p class="year">2024</p>
+            <div class="entry">
+              <p class="title"><a href="https://digitalrheumatology.org/winner-2024-digital-rheumatology-research-award/">Digital Rheumatology Award</a></p>
+              <p class="where">For ShaRPy</p>
+              <p class="desc">Most innovative publication in digital rheumatology of the preceding two years.</p>
+            </div>
+          </li>
+          <li>
+            <p class="year">2023</p>
+            <div class="entry">
+              <p class="title"><a href="https://www.empkins.de/2023/10/25/empkins-research-awarded-at-ieee-bhi-conference/">Best Poster Award</a></p>
+              <p class="where">IEEE BHI</p>
+              <p class="desc">For the ShaRPy abstract pitch.</p>
+            </div>
           </li>
           <li>
             <p class="year">2022–2024</p>
-            <p>Three best presentation awards and one best poster award at internal conferences of EmpkinS.</p>
+            <div class="entry">
+              <p class="title">Three best presentation awards and one best poster award</p>
+              <p class="where">Internal conferences of EmpkinS</p>
+            </div>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="service-h">
-        <div class="rail">
-          <h2 id="service-h">Teaching and service</h2>
-        </div>
+        <h2 id="service-h">Teaching and service</h2>
         <ul class="ledger">
           <li>
             <p class="year">2025–Mar 2026</p>
-            <p>Was women’s representative at the Technical Faculty of FAU, in study commissions, committees and initiatives that support women.</p>
+            <div class="entry">
+              <p class="title">Women’s representative</p>
+              <p class="where">Technical Faculty of FAU</p>
+              <p class="desc">Was women’s representative in study commissions, committees and initiatives that support women.</p>
+            </div>
           </li>
           <li>
             <p class="year">2023–2025</p>
-            <p>Reviewer for 3DV, ECCV, IROS and CVPR.</p>
+            <div class="entry">
+              <p class="title">Reviewer</p>
+              <p class="where">3DV, ECCV, IROS and CVPR</p>
+            </div>
           </li>
           <li>
             <p class="year">2018–2019</p>
-            <p>Teaching assistant, Computer Science for Engineers.</p>
+            <div class="entry">
+              <p class="title">Teaching assistant</p>
+              <p class="where">Computer Science for Engineers</p>
+            </div>
           </li>
           <li>
             <p class="year">2017–2019</p>
-            <p>Teaching assistant, Fundamentals of Computer Science; the course received a teaching prize.</p>
+            <div class="entry">
+              <p class="title">Teaching assistant</p>
+              <p class="where">Fundamentals of Computer Science</p>
+              <p class="desc">The course received a teaching prize.</p>
+            </div>
           </li>
         </ul>
       </section>
 
       <section aria-labelledby="fun-h">
-        <div class="rail">
-          <h2 id="fun-h">Just for fun</h2>
-        </div>
+        <h2 id="fun-h">Just for fun</h2>
         <ul class="ledger">
           <li>
             <p class="year">2023</p>
-            <p><a href="data/sigbovik23_aua.pdf">Author-Unification: name-, institution-, and career-sharing
-                co-authors</a>, SIGBOVIK. A study of two co-authoring engineers who share a forename, surname,
-              institution and academic career without being related.</p>
+            <div class="entry">
+              <p class="title"><a href="data/sigbovik23_aua.pdf">Author-Unification: name-, institution-, and career-sharing co-authors</a></p>
+              <p class="where">SIGBOVIK</p>
+              <p class="desc">A study of two co-authoring engineers who share a forename, surname, institution and academic career without being related.</p>
+            </div>
           </li>
         </ul>
       </section>
     </main>
 
     <footer>
-      <nav aria-label="More">
-        <ul class="links">
-          <li><a href="work.html">Selected work</a></li>
-          <li><a href="publications.html">Publications</a></li>
-          <li><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a></li>
-          <li><a href="https://github.com/vwirth/">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></li>
-        </ul>
-      </nav>
-      <p>Layout adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron’s template</a>.</p>
+      <p><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a> · <a href="https://github.com/vwirth/">GitHub</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></p>
     </footer>
   </div>
 </body>

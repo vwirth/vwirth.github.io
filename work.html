@@ -11,11 +11,12 @@
   <meta property="og:title" content="Selected work: Vanessa Wirth">
   <meta property="og:description" content="Selected papers by Vanessa Wirth: measuring how real sensors behave, simulating radar with ray tracing, and fitting simulations to reality.">
   <meta property="og:image" content="https://vwirth.github.io/images/portrait-400.jpg">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101519" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#E9E4DA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1D1B19" media="(prefers-color-scheme: dark)">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b73'/></svg>">
-  <link rel="preload" href="fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
 </head>
 
@@ -28,8 +29,8 @@
       <h1 id="page-h">Selected work</h1>
     </header>
 
-    <main id="main">
-      <section aria-labelledby="page-h" class="solo">
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="page-h">
         <div>
           <ol class="pipeline" aria-label="Selected work as steps: measure, simulate, fit">
             <li><strong>Measure</strong><a href="#maroon">MAROON dataset</a></li>
@@ -42,14 +43,14 @@
             <figure class="fig"><img src="images/maroonteaser.jpg" width="176" height="176" loading="lazy"
                 alt="Radar and optical depth reconstructions from the MAROON dataset"></figure>
             <div class="work-head">
-              <h2><a href="maroon.html">MAROON: A Dataset for the Joint Characterization of Near-Field High-Resolution Radio-Frequency and Optical Depth Imaging Techniques</a></h2>
-              <p class="venue"><em>ACM Transactions on Graphics</em>, 2026, <span class="honor">SIGGRAPH 2026</span></p>
+              <h2 class="title"><a href="maroon.html">MAROON: A Dataset for the Joint Characterization of Near-Field High-Resolution Radio-Frequency and Optical Depth Imaging Techniques</a></h2>
+              <p class="where">ACM Transactions on Graphics, 2026, <span class="honor">SIGGRAPH 2026</span></p>
             </div>
             <div class="work-body">
-              <p>The first multimodal dataset with imaging radars jointly calibrated against three optical depth cameras
+              <p class="desc">The first multimodal dataset with imaging radars jointly calibrated against three optical depth cameras
                 and a common ground truth. It shows how real sensors respond to materials and shapes, the behaviour a
                 simulator has to reproduce.</p>
-              <p class="meta"><strong>Vanessa Wirth</strong>, Johanna Bräunig, Nikolai Hofmann, Martin Vossiek,
+              <p class="where"><strong>Vanessa Wirth</strong>, Johanna Bräunig, Nikolai Hofmann, Martin Vossiek,
                 Tim Weyrich, Marc Stamminger</p>
               <ul class="links">
                 <li><a href="maroon.html">Project page</a></li>
@@ -63,14 +64,14 @@
             <figure class="fig"><img class="contain" src="images/inversematerial.jpg" width="176" height="176"
                 loading="lazy" alt="Material properties reconstructed from radar data by inverse rendering"></figure>
             <div class="work-head">
-              <h2><a href="https://ieeexplore.ieee.org/document/10892639">Inverse Rendering of Near-Field mmWave MIMO Radar for Material Reconstruction</a></h2>
-              <p class="venue"><em>IEEE Journal of Microwaves</em>, 2025</p>
+              <h2 class="title"><a href="https://ieeexplore.ieee.org/document/10892639">Inverse Rendering of Near-Field mmWave MIMO Radar for Material Reconstruction</a></h2>
+              <p class="where">IEEE Journal of Microwaves, 2025</p>
             </div>
             <div class="work-body">
-              <p>Optimization that fits a simulation to reality: starting from ground-truth meshes, it adjusts the
+              <p class="desc">Optimization that fits a simulation to reality: starting from ground-truth meshes, it adjusts the
                 material parameters to bring the simulated radar image close to the measured one, and so recovers surface
                 roughness, dielectric constants and conductivity.</p>
-              <p class="meta">Nikolai Hofmann, <strong>Vanessa Wirth</strong>, Johanna Bräunig, Ingrid Ullmann,
+              <p class="where">Nikolai Hofmann, <strong>Vanessa Wirth</strong>, Johanna Bräunig, Ingrid Ullmann,
                 Martin Vossiek, Tim Weyrich, Marc Stamminger</p>
               <ul class="links">
                 <li><a href="https://ieeexplore.ieee.org/document/10892639">Paper</a></li>
@@ -83,17 +84,17 @@
             <figure class="fig"><img src="images/hand_simulation.png" width="176" height="176" loading="lazy"
                 alt="Simulated radar reconstruction of a human hand"></figure>
             <div class="work-head">
-              <h2><a href="https://arxiv.org/abs/2307.15412">A Realistic Radar Ray Tracing Simulator for Hand Pose Imaging</a></h2>
-              <p class="venue"><em>EuRAD</em>, 2023</p>
+              <h2 class="title"><a href="https://arxiv.org/abs/2307.15412">A Realistic Radar Ray Tracing Simulator for Hand Pose Imaging</a></h2>
+              <p class="where">EuRAD, 2023</p>
             </div>
             <div class="work-body">
-              <p>Shows that ray tracing with per-material parameters produces realistic simulated radar signals of the human
+              <p class="desc">Shows that ray tracing with per-material parameters produces realistic simulated radar signals of the human
                 hand.</p>
-              <p>Related: <a href="https://arxiv.org/abs/2305.14176">Achieving Efficient and Realistic Full-Radar
+              <p class="desc">Related: <a href="https://arxiv.org/abs/2305.14176">Achieving Efficient and Realistic Full-Radar
                   Simulations and Automatic Data Annotation by Exploiting Ray Meta Data from a Radar Ray Tracing
-                  Simulator</a>, <em>IEEE RadarConf</em>, 2023, on simulating the full radar with automatic data
+                  Simulator</a>, IEEE RadarConf, 2023, on simulating the full radar with automatic data
                 annotation.</p>
-              <p class="meta">Johanna Bräunig, Christian Schüssler, <strong>Vanessa Wirth</strong>, Marc Stamminger,
+              <p class="where">Johanna Bräunig, Christian Schüssler, <strong>Vanessa Wirth</strong>, Marc Stamminger,
                 Ingrid Ullmann, Martin Vossiek</p>
               <ul class="links">
                 <li><a href="https://ieeexplore.ieee.org/document/10289483">Paper</a></li>
@@ -111,15 +112,15 @@
               <button type="button" class="clip-toggle" aria-pressed="false" hidden>Play clip</button>
             </figure>
             <div class="work-head">
-              <h2><a href="sharpy.html">ShaRPy: Shape Reconstruction and Hand Pose Estimation from RGB-D with Uncertainty</a></h2>
-              <p class="venue"><em>ICCV workshops</em>, 2023, <span class="honor">Oral, Digital Rheumatology Award
+              <h2 class="title"><a href="sharpy.html">ShaRPy: Shape Reconstruction and Hand Pose Estimation from RGB-D with Uncertainty</a></h2>
+              <p class="where">ICCV workshops, 2023, <span class="honor">Oral, Digital Rheumatology Award
                   2024</span></p>
             </div>
             <div class="work-body">
-              <p>Combines a learned correspondence predictor with optimization of a parametric hand model to track hand
+              <p class="desc">Combines a learned correspondence predictor with optimization of a parametric hand model to track hand
                 shape and pose. It reports its remaining uncertainty and is applied to hand function assessment in
                 medicine.</p>
-              <p class="meta"><strong>Vanessa Wirth</strong>, Anna-Maria Liphardt, Birte Coppers, Johanna Bräunig,
+              <p class="where"><strong>Vanessa Wirth</strong>, Anna-Maria Liphardt, Birte Coppers, Johanna Bräunig,
                 Simon Heinrich, Sigrid Leyendecker, Arnd Kleyer, Georg Schett, Martin Vossiek, Bernhard Egger,
                 Marc Stamminger</p>
               <ul class="links">
@@ -142,13 +143,13 @@
               <button type="button" class="clip-toggle" aria-pressed="false" hidden>Play clip</button>
             </figure>
             <div class="work-head">
-              <h2><a href="nfcalib.html">Automatic Spatial Calibration of Near-Field MIMO Radar With Respect to Optical Depth Sensors</a></h2>
-              <p class="venue"><em>IROS</em>, 2024, <span class="honor">Oral</span></p>
+              <h2 class="title"><a href="nfcalib.html">Automatic Spatial Calibration of Near-Field MIMO Radar With Respect to Optical Depth Sensors</a></h2>
+              <p class="where">IROS, 2024, <span class="honor">Oral</span></p>
             </div>
             <div class="work-body">
-              <p>Calibrates high-resolution radar to RGB-D cameras with millimeter precision, which enables close-range
+              <p class="desc">Calibrates high-resolution radar to RGB-D cameras with millimeter precision, which enables close-range
                 sensor fusion.</p>
-              <p class="meta"><strong>Vanessa Wirth</strong>, Johanna Bräunig, Danti Khouri, Florian Gutsche,
+              <p class="where"><strong>Vanessa Wirth</strong>, Johanna Bräunig, Danti Khouri, Florian Gutsche,
                 Martin Vossiek, Tim Weyrich*, Marc Stamminger*</p>
               <ul class="links">
                 <li><a href="nfcalib.html">Project page</a></li>
@@ -163,16 +164,8 @@
     </main>
 
     <footer>
-      <nav aria-label="More">
-        <ul class="links">
-          <li><a href="publications.html">Publications</a></li>
-          <li><a href="cv.html">CV</a></li>
-          <li><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a></li>
-          <li><a href="https://github.com/vwirth/">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></li>
-        </ul>
-      </nav>
-      <p>Layout adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron’s template</a>.</p>
+      <p><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a> · <a href="https://github.com/vwirth/">GitHub</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></p>
+      <p class="credit">Paper list layout adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron’s template</a>.</p>
     </footer>
   </div>
 
