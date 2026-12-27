@@ -200,3 +200,12 @@ a {
   border-color: #a34e2d;
   background-color: #fbeee2;
 }
+/* keep the dataset table within narrow viewports */
+table {
+  display: block;
+  overflow-x: auto;
+}
+
+td code {
+  overflow-wrap: anywhere;
+}
