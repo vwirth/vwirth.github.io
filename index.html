@@ -62,11 +62,11 @@ h1{font-size:60px;letter-spacing:-.02em}
 .note p{max-width:30em}
 .note{position:absolute;z-index:1;left:clamp(20px,5vw,72px);bottom:16px;display:flex;flex-direction:column;align-items:start;gap:10px;font-size:13px;color:var(--muted)}
 @media (max-width:760px){
-.tags{right:8px;bottom:8px}
+.tags{left:8px;top:8px;right:auto;bottom:auto;justify-items:start;text-align:left}
 body{display:flex;flex-direction:column;min-height:100vh}
-.text{padding-top:32px}
+.text{padding-top:0}
 h1{font-size:40px}.ident img{width:64px;height:64px}.ident{gap:14px}.lead{font-size:21px}.now{font-size:16px}
-.scene{position:relative;width:100%;aspect-ratio:auto;flex:1 0 200px;margin-top:4px;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+.scene{order:-1;position:relative;width:100%;aspect-ratio:auto;flex:0 0 172px;margin:0;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
 .note{position:static;padding:10px 20px 14px}
 }
 </style>
