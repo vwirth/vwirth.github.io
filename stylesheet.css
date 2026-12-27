@@ -1,4 +1,4 @@
-/* Homepage only (index.html). Project pages load their own styles. */
+/* work.html, publications.html and cv.html. The homepage carries its own styles; project pages load theirs. */
 @font-face {
   font-family: 'Source Serif 4';
   font-weight: 600;
@@ -58,16 +58,16 @@ body {
   padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; }
 h2 { font-size: 1.25rem; line-height: 1.4; }
-h3 { font-size: 1.1875rem; line-height: 1.3; }
+.work-head h2 { font-size: 1.1875rem; line-height: 1.3; }
 p, ul, ol, figure { margin: 0; }
 
 a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; transition: color .15s; }
 a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-h3 a, .entry-title a { color: inherit; text-decoration-color: var(--rule); }
+h2 a, .entry-title a { color: inherit; text-decoration-color: var(--rule); }
 
 .skip { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem 1rem; z-index: 1; }
@@ -75,6 +75,9 @@ h3 a, .entry-title a { color: inherit; text-decoration-color: var(--rule); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 1.25rem; padding: 0; list-style: none; }
 .links a { display: inline-block; min-height: 24px; text-decoration-color: transparent; }
 .links a:hover, .links a:focus-visible { text-decoration-color: currentColor; }
+
+.page-head { padding-block: 40px 32px; }
+.back { margin-bottom: 12px; }
 
 /* sections with margin rail */
 section {
@@ -84,6 +87,7 @@ section {
   border-top: 1px solid var(--rule);
   padding-block: 48px 72px;
 }
+.solo { grid-template-columns: minmax(0, 1fr); }
 section, article { scroll-margin-top: 1.5rem; }
 .meta { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 .rail .meta { display: block; margin-top: 4px; }
@@ -93,10 +97,10 @@ section, article { scroll-margin-top: 1.5rem; }
 .now li + li { margin-top: 8px; }
 .now li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; background: var(--muted); }
 
-/* signature: the measurement pipeline */
+/* selected work as steps */
 .pipeline {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   list-style: none;
   background: var(--surface);
   border-radius: 6px;
@@ -169,84 +173,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
 }
 
 :root {
-  --scene: #3e0651;          /* background colour of the radar figure itself (sampled) */
-  --signal: #fde725;         /* viridis peak */
-  --d1: #3b528b; --d2: #21918c; --d3: #5ec962; --d4: #fde725; /* viridis stops for the four fields */
-  --sprite: url(images/inversematerial.jpg);
+  --d1: #3b528b; --d2: #21918c; --d3: #5ec962; --d4: #fde725; /* viridis stops for the four fields of the path */
 }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* hero: thesis left, reality-gap instrument right */
-.hero2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 3.5rem;
-  align-items: center;
-  padding-block: 64px 72px;
-}
-.ident { display: flex; align-items: center; gap: 16px; }
-.ident img { width: 72px; height: 72px; border-radius: 50%; }
-.ident h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; }
-.thesis {
-  margin-top: 28px;
-  font-family: var(--serif); font-weight: 600;
-  font-size: clamp(2.125rem, 1.4rem + 1.9vw, 2.875rem); line-height: 1.1; letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.role2 { margin-top: 20px; max-width: 46ch; color: var(--muted); }
-.hero2 .links { margin-top: 24px; font-weight: 600; }
-
-/* the instrument */
-.gap { background: var(--scene); color: #f4ecf7; border-radius: 10px; padding: 14px; }
-.gap-view { position: relative; aspect-ratio: 92 / 60; border-radius: 4px; overflow: hidden; }
-.gap-img { position: absolute; inset: 0; background: var(--sprite) var(--x) var(--y) / 434.783% 500% no-repeat; }
-.gap { --y: 65.833%; }
-.gap-sim { --x: 33.766%; }
-.gap:has([value="fit"]:checked) .gap-sim { --x: 65.584%; }
-.gap-real { --x: 97.403%; clip-path: inset(0 0 0 var(--seam)); }
-.gap:has([name="gap-obj"][value="1"]:checked) { --y: 10.833%; }
-.gap:has([name="gap-obj"][value="2"]:checked) { --y: 38.333%; }
-.gap:has([name="gap-obj"][value="4"]:checked) { --y: 93.75%; }
-.gap-seam { position: absolute; top: 0; bottom: 0; left: var(--seam); width: 2px; margin-left: -1px; background: var(--signal); pointer-events: none; }
-.gap-seam::after { content: ""; position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px var(--scene); }
-.gap-view:has(.gap-range:focus-visible) .gap-seam::after { box-shadow: 0 0 0 3px var(--scene), 0 0 0 6px #fff; }
-.gap-tag { position: absolute; top: 8px; font-size: .8125rem; line-height: 1; padding: 5px 7px; border-radius: 3px; background: rgb(20 0 30 / .7); pointer-events: none; }
-.gap-tag-l { left: 8px; }
-.gap-tag-r { right: 8px; }
-.gap-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.gap-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 12px; }
-.gap fieldset { display: flex; gap: 6px; margin: 0; padding: 0; border: 0; }
-.gap label { position: relative; cursor: pointer; }
-.gap label input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.gap-seg span { display: block; padding: 7px 12px; border: 1px solid rgb(255 255 255 / .45); border-radius: 4px; font-size: .875rem; line-height: 1.2; }
-.gap-seg input:checked + span { background: var(--signal); border-color: var(--signal); color: var(--scene); font-weight: 600; }
-.gap-thumb { display: block; width: 46px; height: 30px; border-radius: 3px; background: var(--sprite) 1.299% var(--y) / 434.783% 500% no-repeat; outline: 1px solid rgb(255 255 255 / .3); }
-.gap-objs input:checked + .gap-thumb { outline: 2px solid var(--signal); outline-offset: 1px; }
-.gap input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
-.gap figcaption { margin-top: 12px; color: #d9c9e0; font-size: .875rem; }
-.gap figcaption a { color: #fff; }
-
-.about-body { max-width: 68ch; }
-
 .about-body { max-width: 68ch; }
 .about-body .bio + .bio { margin-top: 16px; }
-
-@media (max-width: 60rem) {
-  .hero2 { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px 56px; }
-}
-@media (max-width: 40rem) {
-  .ident img { width: 56px; height: 56px; }
-  .ident h1 { font-size: 1.3125rem; }
-  .thesis { margin-top: 20px; }
-  .gap { padding: 10px; margin-inline: -6px; }
-  .gap-controls { flex-direction: column; align-items: flex-start; }
-}
-
-/* rhythm: one full-bleed band for the main evidence */
-.band { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); border-top-color: transparent; }
-.band + section { border-top-color: transparent; }
-.band .pipeline { background: var(--bg); }
-.band .fig { border-color: transparent; }
 
 /* path: fields as lanes */
 .route-wrap { --lw: 3.5rem; }
@@ -271,4 +203,14 @@ footer { border-top: 1px solid var(--rule); padding-block: 24px 48px; font-size:
   .route > li > p:last-child { grid-column: 2; }
   .stops { grid-column: 1; grid-row: 1 / span 2; }
   .stops i { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+}
+
+@media print {
+  .skip, .back, footer { display: none; }
+  body { font-size: 10.5pt; }
+  .page { padding: 0; }
+  .page-head { padding-block: 0 16px; }
+  section { gap: 24px; padding-block: 16px 20px; }
+  .route > li, .ledger > li { break-inside: avoid; }
+  .stops, .stops *, .route-key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
