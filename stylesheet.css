@@ -60,8 +60,8 @@ article { scroll-margin-top: 24px; }
 .prose li { padding-left: 20px; position: relative; }
 .prose li::before { content: ""; position: absolute; left: 2px; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
 
-/* selected work: the measure, simulate, fit steps */
-.pipeline { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 56px; }
+/* selected work: the calibrate, measure, simulate, fit, interpret steps */
+.pipeline { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 56px; }
 .pipeline li { position: relative; padding: 22px 12px 0 0; }
 .pipeline li::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 1px; background: var(--muted); }
 .pipeline li::after { content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
