@@ -28,7 +28,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { top: 12px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.page { max-width: 980px; padding: 52px clamp(20px, 5vw, 72px) 40px; }
+.page { max-width: 980px; margin-inline: auto; padding: 52px clamp(20px, 5vw, 72px) 40px; }
 .back { margin-bottom: 14px; }
 .page-head { margin-bottom: 48px; }
 section + section { margin-top: 72px; }
