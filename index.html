@@ -1,604 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vanessa Wirth: radar simulation and 3D reconstruction</title>
-  <meta name="author" content="Vanessa Wirth">
-  <meta name="description"
-    content="Vanessa Wirth, Senior Research Engineer at fiveD: narrowing the reality gap in radar simulation, with research across graphics, vision, robotics and radar.">
-  <meta property="og:title" content="Vanessa Wirth">
-  <meta property="og:description" content="Narrowing the reality gap between simulated and real radar.">
-  <meta property="og:image" content="https://vwirth.github.io/images/portrait-400.jpg">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101519" media="(prefers-color-scheme: dark)">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b73'/></svg>">
-  <link rel="preload" href="fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanessa Wirth: simulation, computer graphics and AI</title>
+<meta name="author" content="Vanessa Wirth">
+<meta name="description" content="Computer scientist working on realistic simulation. Senior Research Engineer at fiveD, currently on radar simulation, with a background in computer vision, AI and optimization.">
+<link rel="canonical" href="https://vwirth.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vwirth.github.io/">
+<meta property="og:title" content="Vanessa Wirth: simulation, computer graphics and AI">
+<meta property="og:description" content="Computer scientist working on realistic simulation. Senior Research Engineer at fiveD, currently on radar simulation, with a background in computer vision, AI and optimization.">
+<meta property="og:image" content="https://vwirth.github.io/images/portrait-400.jpg">
+<meta name="theme-color" content="#E9E4DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1B19" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b73'/></svg>">
+<link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk/hanken-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk/hanken-grotesk-600.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#E9E4DA;--text:#24211C;--muted:#5E574B;--link:#8A3B1C}
+@media (prefers-color-scheme:dark){:root{--bg:#1D1B19;--text:#EDE7DC;--muted:#ADA497;--link:#E6A27E;}}
+*{box-sizing:border-box}
+body{margin:0;min-height:max(100vh,640px);background:var(--bg);color:var(--text);font:400 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;position:relative;overflow-x:hidden}
+h1{margin:0;font-weight:600;line-height:1.05;text-wrap:balance}
+p{margin:0}
+main:focus{outline:0}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:2px}
+.now,.degree,.contact{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px}
+.contact{font-style:normal;font-size:15px}
+.contact a{color:inherit;white-space:nowrap}
+button{white-space:nowrap;font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--muted);border-radius:4px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;background:var(--bg);padding:8px 12px;z-index:9}
+.skip:focus{top:12px}
+.text{position:relative;z-index:1;padding:52px clamp(20px,5vw,72px) 0;max-width:860px}
+h1{font-size:60px;letter-spacing:-.02em}
+.ident{display:flex;align-items:center;gap:20px}
+.ident img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none}
+.lead{font-size:25px;line-height:1.35;margin-top:16px;max-width:27em}
+.now{margin-top:12px;max-width:36em}
+.degree{margin-top:8px;font-size:15px;max-width:41em}
+.degree a{color:inherit}
+.links{margin-top:20px;font-size:20px;font-weight:600}
+.contact{margin-top:14px}
+.scene{position:absolute;right:0;bottom:0;width:min(86vw,max(100vh,640px)*1.45);aspect-ratio:16/9;-webkit-mask:linear-gradient(90deg,#0000 19%,#000 42%),linear-gradient(#0000 2%,#000 20%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 19%,#000 42%) intersect,linear-gradient(#0000 2%,#000 20%)}
+.scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 100%}
+.scene video{opacity:0}
+.scene video.on{opacity:1}
+.tags{position:absolute;right:clamp(8px,2vw,24px);bottom:8px;display:grid;justify-items:end;gap:6px;text-align:right;font-size:12px;line-height:1.3;pointer-events:none}
+.tags.live .tag{grid-area:1/1}
+.tag{display:block;font-weight:600;letter-spacing:.13em;padding:5px 9px;border-radius:5px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.tag.o{color:#80530F}.tag.r{color:#42586A}
+@media (prefers-color-scheme:dark){.tag.o{color:#C9995A}.tag.r{color:#93A9B4}}
+.note p{max-width:30em}
+.note{position:absolute;z-index:1;left:clamp(20px,5vw,72px);bottom:16px;display:flex;flex-direction:column;align-items:start;gap:10px;font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+.tags{right:8px;bottom:8px}
+body{display:flex;flex-direction:column;min-height:100vh}
+.text{padding-top:32px}
+h1{font-size:40px}.ident img{width:64px;height:64px}.ident{gap:14px}.lead{font-size:21px}.now{font-size:16px}
+.scene{position:relative;width:100%;aspect-ratio:auto;flex:1 0 200px;margin-top:4px;-webkit-mask:linear-gradient(#0000,#000 16%);mask:linear-gradient(#0000,#000 16%)}
+.note{position:static;padding:10px 20px 14px}
+}
+</style>
 </head>
-
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-    <header class="hero2">
-      <div class="hero2-text">
-        <div class="ident">
-          <img src="images/portrait-400.jpg" alt="Portrait of Vanessa Wirth" width="72" height="72" fetchpriority="high">
-          <h1>Vanessa Wirth</h1>
-        </div>
-        <p class="thesis">Narrowing the reality gap between simulated and real radar.</p>
-        <p class="role2">Senior Research Engineer at <a href="https://fived.ai/">fiveD</a>, working on the reality gap in radar
-          simulation, which is much larger for radar than for optical sensors.</p>
-        <ul class="links">
-          <li><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a></li>
-          <li><a href="https://github.com/vwirth/">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></li>
-        </ul>
-      </div>
+<main class="text" id="main" tabindex="-1">
+<div class="ident"><img src="images/portrait-400.jpg" alt="Portrait of Vanessa Wirth" width="88" height="88" fetchpriority="high"><h1>Vanessa Wirth</h1></div>
+<p class="lead">I am a computer scientist working on simulation: virtual worlds that match what real cameras and radars measure.</p>
+<p class="now">Currently Senior Research Engineer at fiveD, bringing graphics methods, AI and optimization to radar simulation.</p>
+<p class="degree">PhD candidate in computer science at <a href="https://www.fau.eu">FAU Erlangen-Nürnberg</a> (<a href="https://www.lgdv.tf.fau.de">Chair of Visual Computing</a>); M.Sc. and B.Sc. in computer science, FAU.</p>
+<nav class="links" aria-label="Pages"><a href="work.html">Work</a><a href="publications.html">Publications</a><a href="cv.html">CV</a></nav>
+<address class="contact"><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a> · <a href="https://github.com/vwirth/">GitHub</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></address>
+</main>
 
-      <figure class="gap">
-        <div class="gap-view" style="--seam: 50%">
-          <div class="gap-img gap-sim" role="img" aria-label="Simulated radar image"></div>
-          <div class="gap-img gap-real" role="img" aria-label="Measured radar image"></div>
-          <span class="gap-seam" aria-hidden="true"></span>
-          <span class="gap-tag gap-tag-l" aria-hidden="true">Simulated</span>
-          <span class="gap-tag gap-tag-r" aria-hidden="true">Measured</span>
-          <input class="gap-range" type="range" min="0" max="100" value="50"
-            aria-label="Seam position between simulated and measured radar image">
-        </div>
-        <div class="gap-controls">
-          <fieldset class="gap-seg">
-            <legend class="vh">Simulation</legend>
-            <label><input type="radio" name="gap-state" value="init" checked><span>Initial guess</span></label>
-            <label><input type="radio" name="gap-state" value="fit"><span>After fitting</span></label>
-          </fieldset>
-          <fieldset class="gap-objs">
-            <legend class="vh">Object</legend>
-            <label><input type="radio" name="gap-obj" value="1"><span class="gap-thumb" style="--y: 10.833%"></span><span class="vh">Plate with holes</span></label>
-            <label><input type="radio" name="gap-obj" value="2"><span class="gap-thumb" style="--y: 38.333%"></span><span class="vh">Flat square</span></label>
-            <label><input type="radio" name="gap-obj" value="3" checked><span class="gap-thumb" style="--y: 65.833%"></span><span class="vh">Round object</span></label>
-            <label><input type="radio" name="gap-obj" value="4"><span class="gap-thumb" style="--y: 93.75%"></span><span class="vh">Hand</span></label>
-          </fieldset>
-        </div>
-        <figcaption class="meta">Drag the seam, then switch to “After fitting”. Left: radar simulated from the
-          object’s multi-view stereo shape. Right: the real measurement. After 250 iterations of inverse rendering,
-          which fits the material parameters, the simulation closely matches the measurement. Figure from <a href="#inverse">Hofmann, Wirth et al., IEEE Journal of
-          Microwaves 2025</a>.</figcaption>
-      </figure>
-    </header>
-
-    <main id="main">
-    <section aria-labelledby="about-h" class="about">
-      <div class="rail">
-        <h2 id="about-h">About</h2>
-      </div>
-      <div class="about-body">
-        <p class="bio">My doctoral research, advised by
-          <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Prof. Marc Stamminger</a>,
-          <a href="https://weyri.ch/">Prof. Tim Weyrich</a> and
-          <a href="https://eggerbernhard.ch/">Prof. Bernhard Egger</a> at
-          <a href="https://www.fau.eu">FAU Erlangen-Nürnberg</a>, targets multimodal reconstruction of fast human motion
-          with optical and radar sensors. In the collaborative research center
-          <a href="https://www.empkins.de/">EmpkinS</a>, I worked with electrical engineers, biomechanists and
-          physicians, and published in graphics, vision, robotics and radar engineering venues.</p>
-        <p class="bio">Ray tracing has followed me from my bachelor’s thesis to radar simulation today. In between, I
-          spent an exchange semester at <a href="https://www.usi.ch/en">USI</a> in Lugano with student projects at the
-          <a href="https://www.idsia.ch/">IDSIA</a> lab
-          (<a href="https://people.idsia.ch//~juergen/deutsch.html">Prof. Jürgen Schmidhuber</a>), and wrote my master’s
-          thesis on learning-based reconstruction of virtual rooms with
-          <a href="http://www.niessnerlab.org/members/matthias_niessner/profile.html">Prof. Matthias Nießner</a>
-          (<a href="https://www.tum.de/en/">TU Munich</a>) and Prof. Stamminger. Away from screens, I run, sketch, sew
-          and do graphic design.</p>
-      </div>
-    </section>
-
-      <section aria-labelledby="now-h">
-        <div class="rail">
-          <h2 id="now-h">Now</h2>
-          <time class="meta" datetime="2026-12">As of December 2026</time>
-        </div>
-        <ul class="now">
-          <li>Multimodal depth estimation with radar, most recently in
-            <a href="https://arxiv.org/abs/2511.01405">MM-2FSK</a>.</li>
-          <li>Exploring how to orchestrate AI coding agents for research software.</li>
-          <li>Following world models and physical AI, and what they need from sensor simulation beyond cameras.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="work-h" class="band">
-        <div class="rail">
-          <h2 id="work-h">Selected work</h2>
-        </div>
-        <div>
-          <ol class="pipeline" aria-label="Selected work along the sensing pipeline">
-            <li><strong>Simulate</strong><a href="#raytracing">Ray tracing simulator</a></li>
-            <li><strong>Calibrate</strong><a href="#nfcalib">Near-field calibration</a></li>
-            <li><strong>Measure</strong><a href="#maroon">MAROON dataset</a></li>
-            <li><strong>Reconstruct</strong><a href="#inverse">Inverse rendering</a><a href="#sharpy">ShaRPy hand
-                tracking</a><span class="arrow" aria-hidden="true"></span></li>
-          </ol>
-
-          <article class="work" id="maroon">
-            <figure class="fig"><img src="images/maroonteaser.jpg" width="176" height="176" loading="lazy"
-                alt="Radar and optical depth reconstructions from the MAROON dataset"></figure>
-            <div class="work-head">
-              <h3><a href="maroon.html">MAROON: A Dataset for the Joint Characterization of Near-Field High-Resolution Radio-Frequency and Optical Depth Imaging Techniques</a></h3>
-              <p class="venue"><em>ACM Transactions on Graphics</em>, 2026, <span class="honor">SIGGRAPH 2026</span></p>
-            </div>
-            <div class="work-body">
-              <p>The first multimodal dataset with imaging radars jointly calibrated against three optical depth cameras
-                and a common ground truth.</p>
-              <p class="meta"><strong>Vanessa Wirth</strong>, Johanna Bräunig, Nikolai Hofmann, Martin Vossiek,
-                Tim Weyrich, Marc Stamminger</p>
-              <ul class="links">
-                <li><a href="maroon.html">Project page</a></li>
-                <li><a href="https://arxiv.org/abs/2411.00527">arXiv</a></li>
-                <li><a href="https://github.com/vwirth/maroon">Code</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="work" id="raytracing">
-            <figure class="fig"><img src="images/hand_simulation.png" width="176" height="176" loading="lazy"
-                alt="Simulated radar reconstruction of a human hand"></figure>
-            <div class="work-head">
-              <h3><a href="https://arxiv.org/abs/2307.15412">A Realistic Radar Ray Tracing Simulator for Hand Pose Imaging</a></h3>
-              <p class="venue"><em>EuRAD</em>, 2023, <span class="honor">Young Engineer Prize</span></p>
-            </div>
-            <div class="work-body">
-              <p>Shows that ray tracing with per-material parameters produces realistic simulated radar signals of the human
-                hand.</p>
-              <p class="meta">Johanna Bräunig, Christian Schüssler, <strong>Vanessa Wirth</strong>, Marc Stamminger,
-                Ingrid Ullmann, Martin Vossiek</p>
-              <ul class="links">
-                <li><a href="https://ieeexplore.ieee.org/document/10289483">Paper</a></li>
-                <li><a href="https://arxiv.org/abs/2307.15412">arXiv</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="work" id="nfcalib">
-            <figure class="fig">
-              <video poster="images/nfcalib-poster.jpg" preload="none" muted loop playsinline width="176" height="176"
-                aria-label="Animation of radar and depth camera calibration">
-                <source src="images/nfcalib.mp4" type="video/mp4">
-              </video>
-              <button type="button" class="clip-toggle" aria-pressed="false" hidden>Play clip</button>
-            </figure>
-            <div class="work-head">
-              <h3><a href="nfcalib.html">Automatic Spatial Calibration of Near-Field MIMO Radar With Respect to Optical Depth Sensors</a></h3>
-              <p class="venue"><em>IROS</em>, 2024, <span class="honor">Oral</span></p>
-            </div>
-            <div class="work-body">
-              <p>Calibrates high-resolution radar to RGB-D cameras with millimeter precision, which enables close-range
-                sensor fusion.</p>
-              <p class="meta"><strong>Vanessa Wirth</strong>, Johanna Bräunig, Danti Khouri, Florian Gutsche,
-                Martin Vossiek, Tim Weyrich*, Marc Stamminger*</p>
-              <ul class="links">
-                <li><a href="nfcalib.html">Project page</a></li>
-                <li><a href="https://ieeexplore.ieee.org/document/10801705">Paper</a></li>
-                <li><a href="https://arxiv.org/abs/2403.10981">arXiv</a></li>
-                <li><a href="https://github.com/vwirth/nfcalib">Code</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="work" id="inverse">
-            <figure class="fig"><img class="contain" src="images/inversematerial.jpg" width="176" height="176"
-                loading="lazy" alt="Material properties reconstructed from radar data by inverse rendering"></figure>
-            <div class="work-head">
-              <h3><a href="https://ieeexplore.ieee.org/document/10892639">Inverse Rendering of Near-Field mmWave MIMO Radar for Material Reconstruction</a></h3>
-              <p class="venue"><em>IEEE Journal of Microwaves</em>, 2025</p>
-            </div>
-            <div class="work-body">
-              <p>Recovers surface roughness, dielectric constants and conductivity from radar measurements and
-                ground-truth meshes.</p>
-              <p class="meta">Nikolai Hofmann, <strong>Vanessa Wirth</strong>, Johanna Bräunig, Ingrid Ullmann,
-                Martin Vossiek, Tim Weyrich, Marc Stamminger</p>
-              <ul class="links">
-                <li><a href="https://ieeexplore.ieee.org/document/10892639">Paper</a></li>
-                <li><a href="https://github.com/nihofm/inverse-radar-rendering">Code</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="work" id="sharpy">
-            <figure class="fig">
-              <video poster="images/sharpy-poster.jpg" preload="none" muted loop playsinline width="176" height="176"
-                aria-label="Animation of hand shape and pose tracking">
-                <source src="images/sharpy.mp4" type="video/mp4">
-              </video>
-              <button type="button" class="clip-toggle" aria-pressed="false" hidden>Play clip</button>
-            </figure>
-            <div class="work-head">
-              <h3><a href="sharpy.html">ShaRPy: Shape Reconstruction and Hand Pose Estimation from RGB-D with Uncertainty</a></h3>
-              <p class="venue"><em>ICCV workshops</em>, 2023, <span class="honor">Oral, Digital Rheumatology Award
-                  2024</span></p>
-            </div>
-            <div class="work-body">
-              <p>Hand shape and pose tracking that reports its remaining uncertainty, applied to hand function
-                assessment in medicine.</p>
-              <p class="meta"><strong>Vanessa Wirth</strong>, Anna-Maria Liphardt, Birte Coppers, Johanna Bräunig,
-                Simon Heinrich, Sigrid Leyendecker, Arnd Kleyer, Georg Schett, Martin Vossiek, Bernhard Egger,
-                Marc Stamminger</p>
-              <ul class="links">
-                <li><a href="sharpy.html">Project page</a></li>
-                <li><a
-                    href="https://openaccess.thecvf.com/content/ICCV2023W/CVAMD/html/Wirth_ShaRPy_Shape_Reconstruction_and_Hand_Pose_Estimation_from_RGB-D_with_ICCVW_2023_paper.html">Paper</a>
-                </li>
-                <li><a href="https://arxiv.org/abs/2303.10042">arXiv</a></li>
-                <li><a href="https://github.com/vwirth/sharpy">Code</a></li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="path-h">
-        <div class="rail">
-          <h2 id="path-h">Path</h2>
-          <p class="meta">Dots mark the fields each step drew on.</p>
-        </div>
-        <div class="route-wrap">
-          <ul class="route-key" aria-hidden="true">
-            <li style="--c: var(--d1)">Graphics</li>
-            <li style="--c: var(--d2)">Vision</li>
-            <li style="--c: var(--d3)">AI and ML</li>
-            <li style="--c: var(--d4)">Radar and EE</li>
-          </ul>
-          <ol class="route">
-            <li>
-              <p class="year">2026–</p>
-              <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d4"></i></span>
-              <p>Senior Research Engineer, fiveD. The reality gap in radar simulation.<span class="vh"> Fields: graphics, radar.</span></p>
-            </li>
-            <li>
-              <p class="year">2021–2026</p>
-              <span class="stops" style="--a: 1; --b: 4" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i></span>
-              <p>Doctoral researcher, Chair of Visual Computing, FAU Erlangen-Nürnberg, in the research center EmpkinS.<span class="vh"> Fields: graphics, vision, machine learning, radar.</span></p>
-            </li>
-            <li>
-              <p class="year">2019–2020</p>
-              <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
-              <p>Exchange semester, USI Lugano: machine learning and deep learning, student projects at IDSIA.<span class="vh"> Fields: machine learning.</span></p>
-            </li>
-            <li>
-              <p class="year">2018</p>
-              <span class="stops" style="--a: 3; --b: 3" aria-hidden="true"><i class="d3"></i></span>
-              <p>Working student in data analytics, Siemens: predicting the reliability of electronic components from heterogeneous data.<span class="vh"> Fields: machine learning.</span></p>
-            </li>
-            <li>
-              <p class="year">2017–2021</p>
-              <span class="stops" style="--a: 2; --b: 3" aria-hidden="true"><i class="d2"></i><i class="d3"></i></span>
-              <p>M.Sc. Computer Science, FAU and TU Munich. Thesis: learning-based reconstruction of virtual rooms from camera images.<span class="vh"> Fields: vision, machine learning.</span></p>
-            </li>
-            <li>
-              <p class="year">2014–2017</p>
-              <span class="stops" style="--a: 1; --b: 1" aria-hidden="true"><i class="d1"></i></span>
-              <p>B.Sc. Computer Science, FAU. Thesis: interactive ray tracing with CPU acceleration structures.<span class="vh"> Fields: graphics.</span></p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="pubs-h">
-        <div class="rail">
-          <h2 id="pubs-h">Publications</h2>
-        </div>
-        <ol class="ledger" reversed>
-          <li>
-            <h3 class="year">2026</h3>
-            <ul class="entries">
-              <li>
-                <p class="entry-title"><a href="https://arxiv.org/abs/2411.00527">MAROON: A Dataset for the Joint
-                    Characterization of Near-Field High-Resolution Radio-Frequency and Optical Depth Imaging
-                    Techniques</a></p>
-                <p class="meta"><strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/2068/">Nikolai Hofmann</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a>,
-                  <a href="https://weyri.ch/">Tim Weyrich</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a></p>
-                <p class="meta"><em>ACM Transactions on Graphics</em>, <span class="honor">SIGGRAPH 2026</span></p>
-                <ul class="links">
-                  <li><a href="maroon.html">Project page</a></li>
-                  <li><a href="https://github.com/vwirth/maroon">Code</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <h3 class="year">2025</h3>
-            <ul class="entries">
-              <li>
-                <p class="entry-title"><a href="https://arxiv.org/abs/2511.01405">MM-2FSK: Multimodal Frequency Shift
-                    Keying for Ultra-Efficient and Robust High-Resolution MIMO Radar Imaging</a></p>
-                <p class="meta"><strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a>,
-                  <a href="https://weyri.ch/">Tim Weyrich</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a></p>
-                <p class="meta"><em>arXiv</em></p>
-              </li>
-              <li>
-                <p class="entry-title"><a href="https://ieeexplore.ieee.org/document/10892639">Inverse Rendering of
-                    Near-Field mmWave MIMO Radar for Material Reconstruction</a></p>
-                <p class="meta"><a href="https://www.lgdv.tf.fau.de/person/2068/">Nikolai Hofmann</a>,
-                  <strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/dipl-ing-ingrid-ullmann">Ingrid Ullmann</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a>,
-                  <a href="https://weyri.ch/">Tim Weyrich</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a></p>
-                <p class="meta"><em>IEEE Journal of Microwaves</em></p>
-                <ul class="links">
-                  <li><a href="https://github.com/nihofm/inverse-radar-rendering">Code</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <h3 class="year">2024</h3>
-            <ul class="entries">
-              <li>
-                <p class="entry-title"><a href="https://ieeexplore.ieee.org/document/10706625/authors">A Radar-Based
-                    Concept for Simultaneous High-Resolution Imaging and Pixel-Wise Velocity Analysis for Tracking Human
-                    Motion</a></p>
-                <p class="meta">
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <a href="https://www.ltd.tf.fau.de/person/simon-heinrich/">Simon Heinrich</a>,
-                  <a href="https://www.ltd.tf.fau.de/ltd/institute/team/coppers-birte/">Birte Coppers</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/kammel-christoph-m-sc">Christoph Kammel</a>,
-                  <strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a>,
-                  <a href="https://www.ltd.tf.fau.de/person/sigrid-leyendecker/">Sigrid Leyendecker</a>,
-                  <a href="https://www.medizin3.uk-erlangen.de/forschung/arbeitsgruppen/ag-dr-a-m-liphardt/">Anna-Maria
-                    Liphardt</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/dipl-ing-ingrid-ullmann">Ingrid Ullmann</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a></p>
-                <p class="meta"><em>IEEE Journal of Microwaves</em></p>
-              </li>
-              <li>
-                <p class="entry-title"><a href="https://ieeexplore.ieee.org/document/10801705">Automatic Spatial
-                    Calibration of Near-Field MIMO Radar With Respect to Optical Depth Sensors</a></p>
-                <p class="meta"><strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  Danti Khouri, Florian Gutsche,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a>,
-                  <a href="https://weyri.ch/">Tim Weyrich*</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger*</a></p>
-                <p class="meta"><em>IROS</em>, <span class="honor">Oral</span></p>
-                <ul class="links">
-                  <li><a href="nfcalib.html">Project page</a></li>
-                  <li><a href="https://arxiv.org/abs/2403.10981">arXiv</a></li>
-                  <li><a href="https://github.com/vwirth/nfcalib">Code</a></li>
-                </ul>
-              </li>
-              <li>
-                <p class="entry-title"><a href="https://ieeexplore.ieee.org/abstract/document/10734919">An Efficient yet
-                    High-Performance Method for Precise Radar-Based Imaging of Human Hand Poses</a></p>
-                <p class="meta">
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/dipl-ing-ingrid-ullmann">Ingrid Ullmann</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a></p>
-                <p class="meta"><em>EuRAD</em></p>
-                <ul class="links">
-                  <li><a href="https://arxiv.org/abs/2406.13464">arXiv</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li>
-            <h3 class="year">2023</h3>
-            <ul class="entries">
-              <li>
-                <p class="entry-title"><a href="https://ieeexplore.ieee.org/document/10289483">A Realistic Radar Ray
-                    Tracing Simulator for Hand Pose Imaging</a></p>
-                <p class="meta">
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/schuessler-christian-m-sc">Christian Schüssler</a>,
-                  <strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/dipl-ing-ingrid-ullmann">Ingrid Ullmann</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a></p>
-                <p class="meta"><em>EuRAD</em>, <span class="honor">Young Engineer Prize</span></p>
-                <ul class="links">
-                  <li><a href="https://arxiv.org/abs/2307.15412">arXiv</a></li>
-                </ul>
-              </li>
-              <li>
-                <p class="entry-title"><a
-                    href="https://openaccess.thecvf.com/content/ICCV2023W/CVAMD/html/Wirth_ShaRPy_Shape_Reconstruction_and_Hand_Pose_Estimation_from_RGB-D_with_ICCVW_2023_paper.html">ShaRPy:
-                    Shape Reconstruction and Hand Pose Estimation from RGB-D with Uncertainty</a></p>
-                <p class="meta"><strong>Vanessa Wirth</strong>,
-                  <a href="https://www.medizin3.uk-erlangen.de/forschung/arbeitsgruppen/ag-dr-a-m-liphardt/">Anna-Maria
-                    Liphardt</a>,
-                  <a href="https://www.ltd.tf.fau.de/ltd/institute/team/coppers-birte/">Birte Coppers</a>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <a href="https://www.ltd.tf.fau.de/person/simon-heinrich/">Simon Heinrich</a>,
-                  <a href="https://www.ltd.tf.fau.de/person/sigrid-leyendecker/">Sigrid Leyendecker</a>,
-                  <a href="https://www.medizin3.uk-erlangen.de/forschung/arbeitsgruppen/ag-pd-dr-a-kleyer-und-pd-dr-d-simon/">Arnd
-                    Kleyer</a>,
-                  <a href="https://www.fau.eu/fau/organisation-and-committees/executive-board/prof-dr-georg-schett/">Georg
-                    Schett</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a>,
-                  <a href="https://eggerbernhard.ch/">Bernhard Egger</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a></p>
-                <p class="meta"><em>ICCV workshops</em>, <span class="honor">Oral</span></p>
-                <ul class="links">
-                  <li><a href="sharpy.html">Project page</a></li>
-                  <li><a href="https://arxiv.org/abs/2303.10042">arXiv</a></li>
-                  <li><a href="https://github.com/vwirth/sharpy">Code</a></li>
-                </ul>
-              </li>
-              <li>
-                <p class="entry-title"><a href="https://ieeexplore.ieee.org/document/10233087">An Ultra-Efficient
-                    Approach for High-Resolution MIMO Radar Imaging of Human Hand Poses</a></p>
-                <p class="meta">
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/braeunig-johanna-m-sc">Johanna Bräunig</a>,
-                  <strong>Vanessa Wirth</strong>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/kammel-christoph-m-sc">Christoph Kammel</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/schuessler-christian-m-sc">Christian Schüssler</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/dipl-ing-ingrid-ullmann">Ingrid Ullmann</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a></p>
-                <p class="meta"><em>IEEE Transactions on Radar Systems</em></p>
-              </li>
-              <li>
-                <p class="entry-title"><a href="https://arxiv.org/abs/2305.14176">Achieving Efficient and Realistic
-                    Full-Radar Simulations and Automatic Data Annotation by Exploiting Ray Meta Data from a Radar Ray
-                    Tracing Simulator</a></p>
-                <p class="meta">
-                  <a href="https://www.lhft.eei.fau.de/archive/person/schuessler-christian-m-sc">Christian Schüssler</a>,
-                  <a href="https://www.lhft.eei.fau.de/en/archive/person/marcel-hoffmann-m-sc">Marcel Hoffmann</a>,
-                  <strong>Vanessa Wirth</strong>,
-                  <a href="https://www.mad.tf.fau.de/person/bjoern-eskofier/">Björn Eskofier</a>,
-                  <a href="https://reality.tf.fau.de/weyrich.html">Tim Weyrich</a>,
-                  <a href="https://www.lgdv.tf.fau.de/person/marc-stamminger/">Marc Stamminger</a>,
-                  <a href="https://www.lhft.eei.fau.de/archive/person/prof-dr-ing-martin-vossiek">Martin Vossiek</a></p>
-                <p class="meta"><em>IEEE RadarConf</em></p>
-              </li>
-            </ul>
-          </li>
-        </ol>
-      </section>
-
-      <section aria-labelledby="talks-h">
-        <div class="rail">
-          <h2 id="talks-h">Talks and outreach</h2>
-        </div>
-        <div>
-          <ul class="ledger">
-            <li>
-              <p class="year">2024</p>
-              <p>IROS, Abu Dhabi: oral presentation on near-field radar calibration.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>ICCV workshops, Paris: oral presentation on ShaRPy.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>IEEE-EMBS BHI, Pittsburgh: markerless hand motion estimation for medical applications.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>Long Night of Sciences, Nuremberg: public talk on markerless motion capture with multimodal sensors.</p>
-            </li>
-            <li>
-              <p class="year">2023</p>
-              <p>Science Day of the Nuremberg Metropolitan Region, Erlangen: markerless motion capture.</p>
-            </li>
-            <li>
-              <p class="year">2021</p>
-              <p>Video: <a href="https://www.youtube.com/watch?v=R4oV_7pgAho">Human Body Shell Camera, a novel sensor fusion
-                approach</a>.</p>
-            </li>
-          </ul>
-          <p class="after"><a href="https://www.youtube.com/@vwirthyt/videos">Recorded talks on my YouTube channel</a></p>
-        </div>
-      </section>
-
-      <section aria-labelledby="awards-h">
-        <div class="rail">
-          <h2 id="awards-h">Awards</h2>
-        </div>
-        <ul class="ledger compact">
-          <li>
-            <p class="year">2024</p>
-            <p><a
-                href="https://digitalrheumatology.org/winner-2024-digital-rheumatology-research-award/">Digital
-                Rheumatology Award</a> for ShaRPy, as the most innovative publication in digital rheumatology of the preceding two years.</p>
-          </li>
-          <li>
-            <p class="year">2023</p>
-            <p><a href="https://www.lhft.eei.fau.de/en/archive/8529">Young Engineer Prize</a> for the radar ray tracing
-              simulator, EuRAD.</p>
-          </li>
-          <li>
-            <p class="year">2023</p>
-            <p><a
-                href="https://www.empkins.de/2023/10/25/empkins-research-awarded-at-ieee-bhi-conference/">Best Poster
-                Award</a> for the ShaRPy abstract pitch, IEEE BHI.</p>
-          </li>
-          <li>
-            <p class="year">2022–2024</p>
-            <p>Three best presentation awards and one best poster award at internal conferences of EmpkinS.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="service-h">
-        <div class="rail">
-          <h2 id="service-h">Teaching and service</h2>
-        </div>
-        <ul class="ledger">
-          <li>
-            <p class="year">2025–</p>
-            <p>Women’s representative at the Technical Faculty of FAU: study commissions, committees and initiatives that support women.</p>
-          </li>
-          <li>
-            <p class="year">2023–2025</p>
-            <p>Reviewer for 3DV, ECCV, IROS and CVPR.</p>
-          </li>
-          <li>
-            <p class="year">2018–2019</p>
-            <p>Teaching assistant, Computer Science for Engineers.</p>
-          </li>
-          <li>
-            <p class="year">2017–2019</p>
-            <p>Teaching assistant, Fundamentals of Computer Science; the course received a teaching prize.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="fun-h">
-        <div class="rail">
-          <h2 id="fun-h">Just for fun</h2>
-        </div>
-        <ul class="ledger">
-          <li>
-            <p class="year">2023</p>
-            <p><a href="data/sigbovik23_aua.pdf">Author-Unification: name-, institution-, and career-sharing
-                co-authors</a>, SIGBOVIK. A study of two co-authoring engineers who share a forename, surname,
-              institution and academic career without being related.</p>
-          </li>
-        </ul>
-      </section>
-    </main>
-
-    <footer>
-      <p>Layout adapted from <a href="https://github.com/jonbarron/jonbarron_website">Jon Barron’s template</a>.
-        Last updated <time datetime="2026-12">December 2026</time>.</p>
-    </footer>
-  </div>
-
-  <script>
-    // Reality-gap seam: the range input drives the clip position; state and object switch in CSS via :has().
-    for (const view of document.querySelectorAll('.gap-view')) {
-      const range = view.querySelector('.gap-range');
-      range.addEventListener('input', () => view.style.setProperty('--seam', range.value + '%'));
-    }
-
-    // Clips load only on request: button everywhere, hover on mouse devices unless motion is reduced.
-    const hover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-    for (const button of document.querySelectorAll('.clip-toggle')) {
-      const video = button.previousElementSibling;
-      const label = on => { button.textContent = on ? 'Pause clip' : 'Play clip'; button.setAttribute('aria-pressed', on); };
-      const play = () => video.play().catch(() => label(false));
-      const stop = () => { video.pause(); video.load(); label(false); }; // load() brings the poster back
-      button.hidden = false;
-      video.addEventListener('play', () => label(true));
-      button.addEventListener('click', () => video.paused ? play() : stop());
-      video.parentElement.addEventListener('mouseenter', () => hover.matches && play());
-      video.parentElement.addEventListener('mouseleave', () => hover.matches && stop());
-    }
-  </script>
+<div class="scene" aria-hidden="true"><picture><source media="(prefers-color-scheme:dark)" srcset="images/bridge-dark.jpg"><img src="images/bridge-light.jpg" alt=""></picture><video muted loop playsinline preload="none" tabindex="-1"></video><div class="tags"><span class="tag o">OPTICAL</span><span class="tag r">RADIO FREQUENCY</span></div></div>
+<p class="vh">Background video with two captions at the bottom right, shown one at a time. Optical: the town in visible light, rendered. Then radio frequency: a simulated pulse crosses the same town, echoes return from the houses, and the signal strength settles. Then optical again, as the windows light up.</p>
+<footer class="note"><button id="pause" type="button" aria-pressed="false" hidden>Pause background</button><p>One modelled town, shown as a camera image and as a simulated radio pulse with its echoes and signal strength. Simplified physics, enlarged wavelength. Last updated <time datetime="2026-12">December 2026</time>.</p></footer>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !!navigator.connection?.saveData;
+const FADE = {o: [8.4, 9.2, 11.6, 12.3], r: [1.5, 2.3, 6.8, 7.6]};  // video seconds: fade in start/end, fade out start/end (loop is 14 s)
+const tags = document.querySelector(".tags"), tag = {o: tags.children[0], r: tags.children[1]};
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const fade = () => { for (const k in FADE) { const [a, b, c, d] = FADE[k], t = video.currentTime; tag[k].style.opacity = ramp(t, a, b) * (1 - ramp(t, c, d)); } };
+const tick = () => { fade(); if (!video.paused) requestAnimationFrame(tick); };
+const video = document.querySelector("video"), pause = document.querySelector("#pause"), dark = matchMedia("(prefers-color-scheme: dark)");
+if (!still) {
+  const load = () => {
+    video.classList.remove("on"); tags.classList.remove("live"); for (const k in tag) tag[k].style.opacity = "";
+    video.src = `images/bridge-${dark.matches ? "dark" : "light"}.mp4`;
+    if (pause.getAttribute("aria-pressed") !== "true") video.play().catch(() => {});  // blocked autoplay leaves the poster
+  };
+  video.addEventListener("playing", () => { video.classList.add("on"); tags.classList.add("live"); pause.hidden = false; tick(); });
+  video.addEventListener("seeked", fade);
+  dark.addEventListener("change", load);
+  pause.onclick = () => {
+    const stop = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", stop); stop ? video.pause() : video.play();
+  };
+  load();
+}
+</script>
 </body>
-
 </html>
