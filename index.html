@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://vwirth.github.io/images/portrait-400.jpg">
 <meta name="theme-color" content="#E9E4DA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1D1B19" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231d6b73'/></svg>">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk/hanken-grotesk-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -50,8 +50,8 @@ h1{font-size:60px;letter-spacing:-.02em}
 .degree a{color:inherit}
 .links{margin-top:20px;font-size:20px;font-weight:600;justify-content:center}
 .contact{margin-top:14px}
-.scene{position:absolute;left:0;right:0;bottom:0;height:max(50vh,320px)}
-.scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 85%;-webkit-mask:linear-gradient(#0000 4%,#000 60%);mask:linear-gradient(#0000 4%,#000 60%)}
+.scene{position:absolute;left:50%;bottom:0;transform:translateX(-50%);aspect-ratio:16/9;width:clamp(520px,calc((100vh - 520px)*2.84),min(1280px,100vw))}
+.scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#0000 22%,#000 58%),linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000 22%,#000 58%) intersect,linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}
 .scene video{opacity:0}
 .scene video.on{opacity:1}
 .tags{position:absolute;right:clamp(8px,2vw,24px);bottom:8px;display:grid;justify-items:end;gap:6px;text-align:right;font-size:12px;line-height:1.3;pointer-events:none}
@@ -67,7 +67,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .text{padding-top:0;margin-inline:0;text-align:left}
 .ident{justify-content:flex-start}.lead,.now,.degree{margin-inline:0}.links{justify-content:flex-start}
 h1{font-size:40px}.ident img{width:64px;height:64px}.ident{gap:14px}.lead{font-size:21px}.now{font-size:16px}
-.scene{order:-1;position:relative;width:100%;height:auto;flex:0 0 172px;margin:0}
+.scene{order:-1;position:relative;left:auto;transform:none;aspect-ratio:auto;width:100%;height:auto;flex:0 0 172px;margin:0}
 .scene img,.scene video{object-position:78% 100%;-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
 .note{position:static;padding:10px 20px 14px}
 }
