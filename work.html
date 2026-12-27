@@ -35,7 +35,7 @@
           <ol class="pipeline" aria-label="Selected work along the pipeline: calibrate, measure, simulate, optimize, predict and interpret">
             <li><strong>Calibrate</strong><a href="#nfcalib">Near-field calibration</a></li>
             <li><strong>Measure</strong><a href="#maroon">MAROON dataset</a></li>
-            <li><strong>Simulate</strong><a href="#raytracing">Ray tracing simulator</a></li>
+            <li><strong>Simulate</strong><a href="#polarized">Polarized path tracing</a><a href="#raytracing">Ray tracing simulator</a></li>
             <li><strong>Optimize</strong><a href="#inverse">Inverse rendering</a></li>
             <li><strong>Predict and interpret</strong><a href="#sharpy">Hand pose with uncertainty</a><span class="arrow"
                 aria-hidden="true"></span></li>
@@ -101,6 +101,27 @@
               <ul class="links">
                 <li><a href="https://ieeexplore.ieee.org/document/10289483">Paper</a></li>
                 <li><a href="https://arxiv.org/abs/2307.15412">arXiv</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="work" id="polarized">
+            <figure class="fig"><img src="images/polarizedteaser.jpg" width="176" height="176" loading="lazy"
+                alt="Ray paths bouncing inside a corner reflector above two simulated radar images"></figure>
+            <div class="work-head">
+              <h2 class="title"><a href="https://ieeexplore.ieee.org/document/11659821/">High-Fidelity Near-Field mmWave MIMO Radar Simulation via Polarized Path Tracing</a></h2>
+              <p class="where">IEEE Journal of Microwaves, 2026</p>
+            </div>
+            <div class="work-body">
+              <p class="desc">A radar simulator that treats signal transport like physically based rendering, with path tracing,
+                surface reflectance functions and polarization, and compares its output to real measurements from a 72–82&nbsp;GHz
+                MIMO imaging radar, including corner reflector scenes dominated by multi-bounce returns.</p>
+              <p class="where">Nikolai Hofmann, <strong>Vanessa Wirth</strong>, Florian Gutsche, Ingrid Ullmann,
+                Tim Weyrich, Martin Vossiek, Marc Stamminger</p>
+              <ul class="links">
+                <li><a href="https://reality.tf.fau.de/publications/2026/hofmann2026highfidelity/hofmann2026highfidelity.html">Project page</a></li>
+                <li><a href="https://ieeexplore.ieee.org/document/11659821/">Paper</a></li>
+                <li><a href="https://github.com/nihofm/polarized-radar-pathtracing">Code</a></li>
               </ul>
             </div>
           </article>
