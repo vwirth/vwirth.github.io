@@ -88,6 +88,8 @@ h1{font-size:40px}.ident img{width:64px;height:64px}.ident{gap:14px}.lead{font-s
 <div class="scene" aria-hidden="true"><picture><source media="(prefers-color-scheme:dark)" srcset="images/bridge-dark.jpg"><img src="images/bridge-light.jpg" alt=""></picture><video muted loop playsinline preload="none" tabindex="-1"></video><div class="tags"><span class="tag o">OPTICAL</span><span class="tag r">RADIO FREQUENCY</span></div></div>
 <p class="vh">Background video with two captions at the bottom right, shown one at a time. Optical: the town in visible light, rendered. Then radio frequency: a simulated pulse crosses the same town, echoes return from the houses, and the signal strength settles. Then optical again, as the windows light up.</p>
 <script>
+const V = new URLSearchParams(location.search).get("video") === "wide" ? "wide-" : "";  // comparison switch: ?video=wide
+if (V) { document.querySelector("source").srcset = "images/bridge-wide-dark.jpg"; document.querySelector(".scene img").src = "images/bridge-wide-light.jpg"; }
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !!navigator.connection?.saveData;
 const FADE = {o: [8.4, 9.2, 11.6, 12.3], r: [1.5, 2.3, 6.8, 7.6]};  // video seconds: fade in start/end, fade out start/end (loop is 14 s)
 const tags = document.querySelector(".tags"), tag = {o: tags.children[0], r: tags.children[1]};
@@ -98,7 +100,7 @@ const video = document.querySelector("video"), dark = matchMedia("(prefers-color
 if (!still) {
   const load = () => {
     video.classList.remove("on"); tags.classList.remove("live"); for (const k in tag) tag[k].style.opacity = "";
-    video.src = `images/bridge-${dark.matches ? "dark" : "light"}.mp4`;
+    video.src = `images/bridge-${V}${dark.matches ? "dark" : "light"}.mp4`;
     video.play().catch(() => {});  // blocked autoplay leaves the poster
   };
   video.addEventListener("playing", () => { video.classList.add("on"); tags.classList.add("live"); tick(); });
