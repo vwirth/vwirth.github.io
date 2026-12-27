@@ -87,7 +87,6 @@ article { scroll-margin-top: 24px; }
 
 footer { margin-top: 80px; font-size: 15px; color: var(--muted); }
 footer a { color: inherit; white-space: nowrap; }
-.credit { margin-top: 6px; font-size: 13px; }
 
 @media (max-width: 760px) {
   .page { padding-top: 32px; }
