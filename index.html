@@ -85,27 +85,25 @@ h1{font-size:40px}.ident img{width:64px;height:64px}.ident{gap:14px}.lead{font-s
 <address class="contact"><a href="https://www.linkedin.com/in/vanessa-wirth-863402198/">LinkedIn</a> · <a href="https://github.com/vwirth/">GitHub</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=uTl2wGAAAAAJ">Google Scholar</a></address>
 </main>
 
-<div class="scene" aria-hidden="true"><picture><source media="(prefers-color-scheme:dark)" srcset="images/bridge-dark.jpg"><img src="images/bridge-light.jpg" alt=""></picture><video muted loop playsinline preload="none" tabindex="-1"></video><div class="tags"><span class="tag o">OPTICAL</span><span class="tag r">RADIO FREQUENCY</span></div></div>
+<div class="scene" aria-hidden="true"><picture><source media="(min-width:761px) and (prefers-color-scheme:dark)" srcset="images/bridge-wide-dark.jpg"><source media="(min-width:761px)" srcset="images/bridge-wide-light.jpg"><source media="(prefers-color-scheme:dark)" srcset="images/bridge-dark.jpg"><img src="images/bridge-light.jpg" alt=""></picture><video muted loop playsinline preload="none" tabindex="-1"></video><div class="tags"><span class="tag o">OPTICAL</span><span class="tag r">RADIO FREQUENCY</span></div></div>
 <p class="vh">Background video with two captions at the bottom right, shown one at a time. Optical: the town in visible light, rendered. Then radio frequency: a simulated pulse crosses the same town, echoes return from the houses, and the signal strength settles. Then optical again, as the windows light up.</p>
 <script>
-const V = new URLSearchParams(location.search).get("video") === "wide" ? "wide-" : "";  // comparison switch: ?video=wide
-if (V) { document.querySelector("source").srcset = "images/bridge-wide-dark.jpg"; document.querySelector(".scene img").src = "images/bridge-wide-light.jpg"; }
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || !!navigator.connection?.saveData;
 const FADE = {o: [8.4, 9.2, 11.6, 12.3], r: [1.5, 2.3, 6.8, 7.6]};  // video seconds: fade in start/end, fade out start/end (loop is 14 s)
 const tags = document.querySelector(".tags"), tag = {o: tags.children[0], r: tags.children[1]};
 const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const fade = () => { for (const k in FADE) { const [a, b, c, d] = FADE[k], t = video.currentTime; tag[k].style.opacity = ramp(t, a, b) * (1 - ramp(t, c, d)); } };
 const tick = () => { fade(); if (!video.paused) requestAnimationFrame(tick); };
-const video = document.querySelector("video"), dark = matchMedia("(prefers-color-scheme: dark)");
+const video = document.querySelector("video"), dark = matchMedia("(prefers-color-scheme: dark)"), wide = matchMedia("(min-width: 761px)");  // wide screens get the wide-camera video, phones the close-up one
 if (!still) {
   const load = () => {
     video.classList.remove("on"); tags.classList.remove("live"); for (const k in tag) tag[k].style.opacity = "";
-    video.src = `images/bridge-${V}${dark.matches ? "dark" : "light"}.mp4`;
+    video.src = `images/bridge-${wide.matches ? "wide-" : ""}${dark.matches ? "dark" : "light"}.mp4`;
     video.play().catch(() => {});  // blocked autoplay leaves the poster
   };
   video.addEventListener("playing", () => { video.classList.add("on"); tags.classList.add("live"); tick(); });
   video.addEventListener("seeked", fade);
-  dark.addEventListener("change", load);
+  dark.addEventListener("change", load); wide.addEventListener("change", load);
   load();
 }
 </script>
